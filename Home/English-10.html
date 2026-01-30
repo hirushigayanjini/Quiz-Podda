@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Podda-Gr10-Englishpaper</title>
+    <style>
+        
+         body {
+            font-family: 'helakuru', sans-serif;
+            text-align: center;
+            padding: 0;
+            margin: 0;
+            display: block;
+        }
+
+        .quiz-container {
+            margin: 50px auto;
+            width: 400px;
+        }
+
+        .question {
+		   
+		   
+            font-family: 'helakuru', sans-serif;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            align-items: left;
+        }
+        .option {
+            margin: 5px;
+            padding: 10px 20px;
+            border: 1px solid #ccc;
+            cursor: pointer;
+            align-items: left;
+        }
+
+        .option:hover {
+            background-color: #f0f0f0;
+        }
+
+        .timer {
+            margin-top: 10px;
+            font-size: 18px;
+        }
+
+        .result{
+		text-align: center;
+		}
+		     
+        .button {
+            margin: 10px;
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+			
+        }
+
+        .button:hover {
+            background-color: #0056b3;
+			
+        }
+    </style>
+</head>
+
+<body>
+    <div class="quiz-container">
+        <p><b>Grade 10 - Information and Communication Technology</b></p>
+        <div class="timer" id="timer"><center>Time Left: <span id="time-left">90</span> seconds</center></div>
+        <hr>
+        <div class="question">Question 1: What is the capital of France?</div>
+        <div class="options">
+            <div class="option">a) Paris</div>
+            <div class="option">b) Madrid</div>
+            <div class="option">c) Rome</div>
+            <div class="option">d) Berlin</div>
+        </div>
+        <button class="button" id="nextBtn">Next</button>
+        <button class="button" id="exitBtn">Exit</button>
+        <button class="button" id="restartBtn">Restart</button>
+    </div>
+
+ <div>
+        <div class="result" class="result"></div>
+    </div>
+
+    <script>
+
+
+        const questions = [
+                {
+                    question: "In photosynthesis, it uses water and carbon-di-oxide to make glucose and oxygen. Which of the following answer contains input, process and output respectively?", //1
+                    options: ["Photosynthesis → Glucose and Oxygen → Water and Carbon-di-oxide", "Glucose and Oxygen → Photosynthesis → Water and Carbon-di-oxide", "Water and Carbon-di-oxide → Photosynthesis → Glucose and Oxygen", "Water and Glucose → Photosynthesis → Carbon-di-oxide and Oxygen"],
+                    correctAnswer: 2,
+                },
+
+                {
+                    question: " Consider the following statements about E-Banking Systems.          Which of the following statement/s is/ are correct about E- Banking Systems ?         A - ability to withdraw money at anytime and anywhere          B - ability to transfer money between different bank accounts using bank system software           C - ability to convert cheques into cash and exchange at anytime ", //2
+                    options: [" A and B only", " A and C only  ", "B and C only ", "All A, B, and C "],
+                    correctAnswer: 0,
+                },
+                {
+                question: "Which of the following answer is incorrect about third generation computers? ", //3
+                options: ["Birth of an Operating System ", "Using high level computer languages for computer programming ", " Using keyboard and mouse to input data. ", "Ability to transmit data and information easily due to use of fast computer networks. "],
+                correctAnswer: 3,
+            },
+            {
+                question: "Which of the following component of the hard disk is used to write and read data in the platters of the hard disk?  ", //4
+                options: [" Spindle ", " Head ", " IDE Connector", "Disk Drive "],
+                correctAnswer: 1,
+            },
+            {
+                question: "Consider the following statements.          A. CD-R, DVD-RW, Blue-Ray 3D          B. CD-R, DVD-R, Blue-Ray 3D          C. DVD-R, DVD-RW, DVD ROM          Which of the following answer is correct regarding the optical media device about the“capacity 650MB-900MB”,“ability to rewrite several times deleting data and information within the 4.7-9.4 Giga Byte” and “record 3D videos” respectively? ", //5
+                options: [" A only ", "  B only ", "C only  ", "A and B only  "],
+                correctAnswer: 0,
+            },
+            {
+                question: " Which of the following answer contains the correct statement about input and output devices?", //6
+                options: [" Optical Character Recognition is an input device that belongs to the scanner category and web camera is an output device that widely used.", " Touch screen can be used for data input as well as output, and touch pad which is used only for input, is widely used in laptop computers instead of the mouse. ", " CRT, LCD and LED are the three types of computer screens which are the input devices used commonly.", " Impact printers provide higher quality outputs than non-Impact printers."],
+                correctAnswer: 1,
+            },
+            {
+                question: "Consider the following statements related to server computer. A -has installed a computer network operating system in the computer B - Obtaining services only within a computer network is frequently done C - Providing and operating data and information in the computer network Among the above statements,", //8
+                options: ["  A and B are true and C is false.", " A and C are true and B is false. ", " A and C are false and B is true", "All the above are true. "],
+                correctAnswer: 1,
+            },
+            {
+                question: " X = NOT (A OR B)            Y = NOT (A AND A)           Out of the above two statements, which of the following is equivalent to the logic NOT?", //18
+                options: ["X only ", " Y only ", "X and Y ", " None of the above"],
+                correctAnswer: 2,
+            },
+            {
+                question: "Which of the following types of software can be used to fulfill the needs of a computer user?  ", //19
+                options: [" by System software ", " by Application software", "by backup software ", " by Operating System "],
+                correctAnswer: 1,
+            },
+            {
+                question: "Imagine you bought a new computer. Which of the following is the most suitable answer for installing an operating system to the computer?  ", //20
+                options: ["Installing the operating system after supplying the electricity to the computer ", " Installing the operating system after defragmenting and disk partitioning ", "  Installing the operating system after disk partitioning and formatting ", " Installing the operating system after disk formatting and partitioning respectively "],
+                correctAnswer: 2,
+            },
+             {
+                question: " Which of the following statement is incorrect regarding the functions of an operating system? ", //21
+                options: [" Getting instructions that need to control hardware by the application software. ", " Function of an operating system is protecting the computer system from the threats such as deleting and destroying data and information. ", "Deleting the unwanted files by the operating system under file management. ", " Device Driver programmes are installed automatically on the most of plug and play devices. "],
+                correctAnswer: 0,
+            },
+             {
+                question: "Which of the following is the reason for the popularity of the operating systems with Graphical User Interfaces at present?  ", //22
+                options: ["User friendliness and no need to memorize the commands due to WIMP usage ", " No user friendliness and need to memorize the commands due to WIMP usage ", " Need to memorize the commands and use mouse and keyboard  ", " User friendliness and need to memorize the commands due to WIMP usage "],
+                correctAnswer: 0,
+            },
+             {
+                question: " Which of the following statement is incorrect regarding the operating systems that are used for the operations of computers and computer peripheral devices at present?", //23
+                options: [" The programs that operate complex machines are called embedded systems. ", "  Mobile phones, flat computers and complex machinery needed its own operating system for themselves. ", " Need not an Operating System for functions of multitasking computers use at present. ", " Use Android and MS Windows mobile operating systems for mobile devices specially. "],
+                correctAnswer: 2,
+            },
+             {
+                question: " Consider the following statements given regarding the selections of word processing software. A - CTRL + A can be usedto select a document at once. B - A word can be selected by double clicking the mouse at once. C - A document can be selected by clicking the mouse thrice at once.", //24
+                options: [" A and B are true and C is false ", " A and C are true and B is false ", " A is true and B and C are false ", " All A, B, and C are true  "],
+                correctAnswer: 0,
+            },
+             {
+                question: " Which of the following facilitates the inclution of something to be known by the presentation creator about the content of an electronic presentation?  ", //33
+                options: [" Task Pane ", " Status Bar ", " Note Pane ", " Reading view "],
+                correctAnswer: 2,
+            },
+            ];
+
+      let currentQuestionIndex = 0;
+        let score = 0;
+        let timeLeft = 90; // Initial time in seconds
+        let timerInterval;
+
+        const questionElem = document.querySelector('.question');
+        const optionsElem = document.querySelector('.options');
+        const nextBtn = document.getElementById('nextBtn');
+        const exitBtn = document.getElementById('exitBtn');
+        const restartBtn = document.getElementById('restartBtn');
+        const resultElement = document.getElementById("result");
+        const timerElement = document.getElementById("time-left");
+
+        function loadQuestion(index) {
+            const question = questions[index];
+            questionElem.textContent = `Question ${index + 1}: ${question.question}`;
+            optionsElem.innerHTML = '';
+
+            question.options.forEach((option, idx) => {
+                const optionElem = document.createElement('div');
+                optionElem.classList.add('option');
+                optionElem.textContent = `${String.fromCharCode(97 + idx)}) ${option}`;
+                optionElem.addEventListener('click', () => checkAnswer(idx));
+                optionsElem.appendChild(optionElem);
+            });
+        }
+
+        function checkAnswer(selectedIndex) {
+            const question = questions[currentQuestionIndex];
+            const correctIndex = question.correctAnswer;
+
+            if (selectedIndex === correctIndex) {
+                score++;
+            }
+
+            optionsElem.childNodes.forEach((optionElem, idx) => {
+                if (idx === correctIndex) {
+                    optionElem.style.backgroundColor = '#9dff9d';
+                } else {
+                    optionElem.style.backgroundColor = '#ff9999';
+                }
+                optionElem.removeEventListener('click', checkAnswer);
+            });
+
+            nextBtn.style.display = 'block';
+        }
+
+        function resetOptions() {
+            optionsElem.childNodes.forEach(optionElem => {
+                optionElem.style.backgroundColor = '';
+            });
+        }
+
+        function showNextQuestion() {
+            resetOptions();
+            currentQuestionIndex++;
+            if (currentQuestionIndex < questions.length) {
+                loadQuestion(currentQuestionIndex);
+                nextBtn.style.display = 'none';
+            } else {
+                questionElem.textContent = 'Quiz Completed!';
+                optionsElem.innerHTML = '';
+                nextBtn.style.display = 'none';
+                showResult();
+            }
+        }
+
+        function showResult() {
+		
+            resultElement.textContent = `Your score: ${score} out of ${questions.length}`;
+        }
+
+        function updateTimer() {
+            if (timeLeft > 0) {
+                timerElement.textContent = timeLeft + " ";
+                timeLeft--;
+            } else {
+                clearInterval(timerInterval);
+                showResult();
+            }
+        }
+
+        nextBtn.addEventListener('click', showNextQuestion);
+        exitBtn.addEventListener('click', () => window.location.reload());
+        restartBtn.addEventListener('click', () => {
+            currentQuestionIndex = 0;
+            score = 0;
+            timeLeft = 90;
+            loadQuestion(currentQuestionIndex);
+            resetOptions();
+            nextBtn.style.display = 'none';
+            clearInterval(timerInterval);
+            timerInterval = setInterval(updateTimer, 1000);
+        });
+
+        // Initial load
+        loadQuestion(currentQuestionIndex);
+        nextBtn.style.display = 'none';
+
+        // Start the timer
+        timerInterval = setInterval(updateTimer, 1000);
+    </script>
+</body>
+
+</html>

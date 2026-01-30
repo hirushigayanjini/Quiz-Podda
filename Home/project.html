@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+ <head>
+   <title> O/L Quiz Podda </title> 
+   <link rel = "stylesheet" href = "style.css">
+   <meta name="viewport" content ="width = device-width, initial-scale = 1">
+ </head>
+ 
+ <body>
+    <section id ="banner"> 
+      <img src="logo.png" class="logo">
+	  <div class="banner-text"> 
+	    <h1> Welcome to the QUIZ PODDA website. </h1>
+		<p>Increase ICT knowledge.Face the exam without fear.</p>
+		
+	  </div>
+   </section>
+   
+   <div id="sideNav">
+    <nav>
+	  <ul>
+	     <li><a href="HomeCode.html">HOME</a></li>
+		 <li><a href="About.html" target="_blank">ABOUT</a></li>
+		 <li><a href="quiznew.html" target="_blank">QUIZ</a></li>
+		 <li><a href="model paper.html" target="_blank">MODEL PAPERS</a></li>
+		 <li><a href="contact.html" target="_blank">CONTACT</a></li>
+	  </ul>
+	</nav>
+   </div>
+   
+   <div id="menuBtn">
+    <img src="menu.png" id="menu">
+   </div>
+   
+   <script>
+     var menuBtn = document.getElementById("menuBtn")
+	 var sideNav = document.getElementById("sideNav")
+	 var menu = document.getElementById("menu")
+	 
+	 sideNav.style.right = "-250px";
+	 
+	 menuBtn.onclick = function(){
+	   if(sideNav.style.right == "-250px"){
+	       sideNav.style.right = "0";
+		   menu.src="close.png";
+		   }
+		else {
+		  sideNav.style.right = "-250px";
+		  menu.src="menu.png";
+		  }
+	 }
+   </script>
+ 
+ </body>
+
+</html>

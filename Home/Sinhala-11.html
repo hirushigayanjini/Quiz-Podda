@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Podda</title>
+    <style>
+        body {
+            font-family: 'helakuru', sans-serif;
+            text-align: center;
+            padding: 0;
+            margin: 0;
+            display: block;
+        }
+
+        .quiz-container {
+            margin: 50px auto;
+            width: 400px;
+        }
+
+        .question {
+		    
+            font-family: 'helakuru', sans-serif;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            align-items: left;
+        }
+
+        .option {
+            margin: 5px;
+            padding: 10px 20px;
+            border: 1px solid #ccc;
+            cursor: pointer;
+            align-items: left;
+        }
+
+        .option:hover {
+            background-color: #f0f0f0;
+        }
+
+        .timer {
+            margin-top: 10px;
+            font-size: 18px;
+        }
+
+        .button {
+            margin: 10px;
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+        }
+
+        .button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="quiz-container">
+        <p><b>11 ශ්‍රේණිය - තොරතුරු හා සන්නිවේදන තාක්ෂණය</b></p>
+        <div class="timer" id="timer"><center>Time Left: <span id="time-left">90</span> seconds</center></div>
+        <hr>
+        <div class="question"> Question</div>
+        <div class="options">
+            <div class="option">1. </div>
+            <div class="option">2. </div>
+            <div class="option">3. </div>
+            <div class="option">4. </div>
+        </div>
+        <button class="button" id="nextBtn">Next</button>
+        <button class="button" id="exitBtn">Exit</button>
+        <button class="button" id="restartBtn">Restart</button>
+    </div>
+    <div>
+        <div id="result" class="result"></div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                question: " පහත ප්‍රකාශයන්ගෙන් අසත්‍ය ප්‍රකාශය අඩංගු පිලිතුර කුමක්ද", //3
+                options: ["A පමණි.", "B පමණි.", "A හා B පමණි", "A, B හා C සියල්ලම"],
+                correctAnswer: 3,
+            },
+
+            {
+                question: "මධ්‍යම සැකසුම් ඒකකයෙහි රික්තක නාල ට්‍රාන්සිටර් මහින් ද, ඉන් අනතුරුව ට්‍රාන්සිටර් අනුකලිත පරිපථ මගින් ද ප්‍රතිස්තාපනය වීමේ ප්‍රතිථලය වූයේ කුමක් ද ",
+                options: ["සැකසුම් බලය සහ විදුලිබල පරිභෝජනය යන දෙකම ඉහළ යාම.", "සැකසුම් බලය ඉහළ යාම සහ විදුලිබල පරිභෝජනය පහළ යාම.", "සැකසුම් බලය පහළ බැසීම සහ විදුලිබල පරිභෝජනය ඉහළ යාම.", "සැකසුම් බලය සහ විදුලිබල පරිභෝජනය යන දෙකම පහළ බැසීම."],
+                correctAnswer: 1,
+            },
+            {
+                question: "පසුගිය පස් වසර තුළ වාර්තා වූ ඩෙංගු රෝගීන් සංඛ්‍යාව පෙන්වීමට ප්‍රස්ථාරයක්  නිර්මාණය කිරීම සදහා  නිමල් පරිගණක ක්‍රමලේඛයක් ලියයි. ක්‍රමලේඛයට අදාළ ආදාන, ක්‍රියාවලිය(Process) සහ ප්‍රතිදාන පහත A සිට D දක්වා වන අනුපිළිවෙළකට නොවන පියවර මගින් දී ඇත. A -  පසුගිය පස් වසර තුළ වාර්තා වූ මුළු ඩෙංගු රෝගීන් සංඛ්‍යාව දැක්වෙන ප්‍රස්ථාරය ප්‍රදර්ශනය කරන්න.   B - එක් එක් වසර තුළ වාර්තා වූ ඩෙංගු රෝහීන් සංඛයාව  C - මෙම වර්ෂය D - පසුගිය පස් වසර සඳහා වාර්තා වූ මුළු ඩෙංගු රෝගීන් ගණනය කරන්න.",
+                options: ["ආදාන : A සහ B ක්‍රියාවලිය : C ප්‍රතිදාන : D ", "ආදාන : B සහ C  ක්‍රියාවලිය : D ප්‍රතිදාන : A", "ආදාන : B ක්‍රියාවලිය : C සහ D ‍ප්‍රතිදාන : A", "ආදාන : B සහ D ක්‍රියාවලිය : A ‍ප්‍රතිදාන : C"],
+                correctAnswer: 1,
+            },
+            {
+                question: "පහත දැක්වෙන වගන්ති සලකන්න.  A - දුරකථනය මගින් සම්බන්ධ ශිෂ්‍යයකු  ෛවද්‍යවරයෙකුගෙන්  ෛවද්‍ය උපදෙස් ලබාගනී. B - ස්වයංකරණය කරන ලද පද්ධ්‍තියක් ආර්ද්‍රතාවය සහ උෂ්ණත්වය පදනම් කර ගනිමින් හරිතාගාරයක ඇති පැළෑටිවලට ජලය මුදාහරිියි. C - ගුරුවරයෙකු ශ්‍රී ලංකාවේ විිකිණීමට නොමැති පොතක් මාර්තගගත පොත්  හලකින් මිලදී ගනියි. තොරතුරු සහ සන්නිවේදන තාක්ෂණය විධිමත් ලෙස  භාවිත වන්නේ ඉහත කුමකින් ද ?",
+                options: ["A සහ B පමණි.", "A සහ C පමණි", "B සහ C පමණි.", "A, B සහ C සියල්ලම"],
+                correctAnswer: 2,
+            },
+            {
+                question: "පහත සිද්ධි සලකා බලන්න.  A - උප්පැන්න සහතිකයක මුල් පිටපතෙහි පිටපතක් මාර්තගගතව(Online) ලබාගැනීම. B - ජාතික ජලසම්පාදන හා ජලපවහන මණ්ඩලයේ වෙබ් අඩවිය හරහා ජල බිල්පත් මාර්තගගතව ගෙවීම. C - වාහනයක් සදහා ආදායම් බලපත්‍රය මාර්තගගතව ලබාගත හැකිරවීම.  ඉහත සදහන් කවරක් e - රාජය සේවා හා සම්බන්ධ වන්නේ ද ",
+                options: ["A සහ B පමණි.", "A සහ C පමණි", "B සහ C පමණි.", "A, B හා C සියල්ලම"],
+                correctAnswer: 1,
+            },
+            {
+                question: "පුද්ගලයෙකු තම බැංකු ATM කාඩ්පත ස්වයංක්‍රීය ටෙලර් යන්ත්‍රයකට ඇතුල් කොට තම පුද්ගලික හැදුනුම් අංතය(Pin Code) යන්ත්‍රයට ලබාදෙයි. අනතුරුව ඔහු  ලබාගත යුතු මුදලේ අගය යන්ත්‍රය වෙත ලබා දේ. ඔහුගේ ගිණුමේ පවතින  ශේෂය  පිරික්සීමෙන්  අනතුරුව ATM  යන්ත්‍රය  මගින්  මුදල්  ලබා  දීම,  ශේෂය යාවත්කාලීන කිරීම හා නව ශේෂය දැක්වීම සිදු කරයි.  ඉහත සංසිද්ධියට අදාළව ‘ආදානයක්’ , ‘ක්‍රියාවලියක්’ හා ‘ප්‍රතිදානයක්’ පිළිවෙළින් දක්වා ඇත්තේ පහත කවරක ද ",
+                options: ["ලබාගත යුතු මුදල, නව ශේෂය, මුදල්", "ලබාගත  යුතු මුදල, ශේෂය යාවත්කාලීන කිරීම, නව ශේෂය", "නව ශේෂය, පුද්ගල හැදුනුම් අංකය, ලබාගත යුතු මුදල", "ශේෂය යාවත්කාලීන කිරීම,  පුද්ගල හැදුනුම් අංකය,නව ශේෂය"],
+                correctAnswer: 1
+            },
+            {
+                question: "පරිගණක තාක්ෂණයේ පළමු පරම්පරාවේ සිට නූතන පරම්පරාව දක්වා පරිණාමයේදී පහත සදහන් කුමක් සිදුවී ද A - පරිගණකවල සැකසුම් හැකියාව (Processing power) වැඩි වීම. B - මධ්‍ය සැකසුම් ඒකකය(CPU) තුළ වර්ග සෙන්ටිමී්රයක ඇති ට්‍රාන්සිටර් සංඛ්‍යාව වැඩි වීම. C - පරිගණක වල ආචයන ධාරිතාවය(Storage Capacity) වැඩි වීම.",
+                options: ["A හා B පමණි.", "A හා C පමණි.", "B හා C පමණි", "A, B හා C සියල්ලම"],
+                correctAnswer: 3,
+            },
+            {
+                question: "e-රාජය සේවාවක් සදහා උදාහරණයක් නොවන්නේ පහත කවරක් ද ?",
+                options: ["ශ්‍රී ලංකා විභාග දෙපාර්තතමේන්තුවේ වෙබ් අඩවියෙන් අ.පො.ස.(සා.පෙළ) ප්‍රතිඵල ලබා ගැනීම.", "මාර්තගගත (Online) සාප්පුවකින් අයිතම මිලදී ගැනීම.", "පුද්ගලියින්  ලියාපදිංචි  කිරීමේ  දෙපාර්තමේන්රුවෙන්  ජාතික  හැදුනුම්පත් අයදුම්පත්‍රය  බාගැනීම. (Downloading) ", "ජාතික ජල සම්පාදන හා ජලාපවහන මණ්ඩලයේ වෙබ් අඩවිය හරහා ජල බිල්පත් මාර්තගගතව ගෙවීම."],
+                correctAnswer: 1,
+            },
+            {
+                question: "පරිගණක පරම්පරා සම්බන්ධයෙන් පහත කවරක් නිවැරදි වන්නේ ද ?",
+                options: ["අනුකලිත පරිපථ (IC) හදුන්වාදෙනු ලැබුයේ පළමුවන පරම්පරාවේ පරිගණකවල ය", "රික්තක නල (Vacuum tubes) හදුන්වාදෙනු ලැබුයේ දෙවන පරම්පරාවේ පරිගණක වලය.", "ට්‍රාන්සිස්ටර හදුන්වාදෙනු ලැබුයේ දෙවන පරම්පරාවේ පරිගණක වල ය", "අති විශාල පරිමාණයේ අනුකලිත පරිපථ(VLSI)  හදුන්වාදෙනු  ලැබූයේ  සිව්වන පරම්පරාවේ පරිගණකවල ය. "],
+                correctAnswer: 3,
+            },
+            {
+                question: "පහත සදහන් දෑ අතුරින් කුමක් ශ්‍රී ලෙංකාමේ G2C (රජයෙන් පුරවැසියන්ට) සේවා හා බැදී පවතී ද ? A - අ.පො.ස. (සා.පෙ.) විභාග ප්‍රතිඵල මාර්තගගතව බැලීම. B - මාර්තගගතව ආහාර වර්ග ඇනවුම් කිරීම. C - වාහන ආදායම් බලපත්‍ර මාර්තගගතව අලුත් කිරීම. ",
+                options: ["A පමණි", "A හා C පමණි", "B හා C පමණි.", "A, B හා C සියල්ලම"],
+                correctAnswer: 1,
+            },
+            {
+                question: "දත්ත සැකසුම සදහා උදාහරණයක් වන්නේ පහත සදහන් කවරක් ද ?",
+                options: ["මුදල් ආපසු ගැනීමෙන් පසු, බැංකුකරණ මෘදුකාංගයක් භාවිතයෙන් ගිණුමේ ශේෂය ගණනය කිරීම.", "ගොනුවක් (File) USB ධාවකයෙන් පරිගණකයේ දෘඪ තැටියට කොපි කිරීම.", "පෞද්ගලික පරිගණකයකට (PC) ශ්‍රව්‍ය සංස්කරණ මෘදුකාංගයක් ස්ථාපනය (Install) කිරීම.", "සුපිරික්සකයක් (Scanner) භාවිතයෙන් සුපිරික්සීම."],
+                correctAnswer: 0,
+            },
+            {
+                question: "තොරතුරු පද්ධතියක ප්‍රධාන කාර්යය තුන වන්නේ",
+                options: ["ආදානය, සැකසීම සහ ප්‍රතිදානය", "කේතනය, සම්පාදනය සහ ක්‍රියාත්මක කිරීම. ", "සැලසුම, සංවර්ධනය සහ පරීක්ෂාවයි.", "තෝරාගැනීම, පි්ටපත් කිරීම සහ ඇලවීමයි. "],
+                correctAnswer: 0,
+            },
+            {
+                question: "පරිගණක පරම්පරා සම්බන්ධයෙන් නිරවැරදි වන්නේ පහත සදහන් කවර වගන්ති ද? A -පළමු පරම්පරාවේ පරිගණකවල ට්‍රාන්සිටර හදුන්වා දී ඇත. B - දෙවැනි සහ තුන්වැනි පරිගණක පරම්පරාවල උසස් මට්ටමේ ක්‍රමලේඛ භාෂා භාවිතා කර ඇත. C - චිත්‍රක පරිීශීලක අතරුමුුහුණත් (GUI) සහිත මෙහෙයුම් පද්ධති හතරවැනි පරම්පරාවේ පරිගණකවල භාවිතා කර ඇත.",
+                options: ["A සහ B පමණි.", "A හා C පමණි.", "B හා C පමණි.", "A, B හා C සියල්ලම"],
+                correctAnswer: 2,
+            },
+            {
+                question: "කමලසිරි රජයේ වෙබ් නාමාවලිය සම්බන්ධය තොරතුරු ලබාගැනීමට ශ්‍රී ලංකා රජයේ නිල අන්තර්ජාල බිහිදොරට (http://www.gov.lk) ප්‍රවේශ වේ. කමලසිරි, ශ්‍රී ලංකා රජයේ අන්තර්ජාල බිහිදොරින් ලබාගත්තේ පහත සදහන් කුමන සේවාව ද ?",
+                options: ["G2B", "G2C", "G2E", "G2G"],
+                correctAnswer: 0,
+            },
+            {
+                question: "පහත සදහන් කුමක් භාවිතකරුවකුගේ දත්ත සැකසුම් කාර්යයකට උදාහරණයක් වේ ද ?",
+                options: ["පුද්ගල පරිගණකයකට වදන් සැකසුම් මෘදුකාංගයක් ස්ථාපනය කිරීම.", "පුද්ගල පරිගණකයක දෘඪ ඩිස්කය හැඩසව් (Formatting) ගැන්වීම.", "වෙබ් අතරික්සුවක් භාවිත කර මාර්තගගත (Online) පුවත්පතක්  කියවීම.", "ශිෂ්‍යයකු ලබාගන්නා ලද සාමාන්‍ය ලකුණු පැතුරුම්පතක් භාවිතමයන් ගණනය  කිරීම."],
+                correctAnswer: 3,
+            },
+            // Add more questions here
+        ];
+ let currentQuestionIndex = 0;
+        let score = 0;
+        let timeLeft = 90; // Initial time in seconds
+        let timerInterval;
+
+        const questionElem = document.querySelector('.question');
+        const optionsElem = document.querySelector('.options');
+        const nextBtn = document.getElementById('nextBtn');
+        const exitBtn = document.getElementById('exitBtn');
+        const restartBtn = document.getElementById('restartBtn');
+        const resultElement = document.getElementById("result");
+        const timerElement = document.getElementById("time-left");
+
+        function loadQuestion(index) {
+            const question = questions[index];
+            questionElem.textContent = `Question ${index + 1}: ${question.question}`;
+            optionsElem.innerHTML = '';
+
+            question.options.forEach((option, idx) => {
+                const optionElem = document.createElement('div');
+                optionElem.classList.add('option');
+                optionElem.textContent = `${String.fromCharCode(97 + idx)}) ${option}`;
+                optionElem.addEventListener('click', () => checkAnswer(idx));
+                optionsElem.appendChild(optionElem);
+            });
+        }
+
+        function checkAnswer(selectedIndex) {
+            const question = questions[currentQuestionIndex];
+            const correctIndex = question.correctAnswer;
+
+            if (selectedIndex === correctIndex) {
+                score++;
+            }
+
+            optionsElem.childNodes.forEach((optionElem, idx) => {
+                if (idx === correctIndex) {
+                    optionElem.style.backgroundColor = '#9dff9d';
+                } else {
+                    optionElem.style.backgroundColor = '#ff9999';
+                }
+                optionElem.removeEventListener('click', checkAnswer);
+            });
+
+            nextBtn.style.display = 'block';
+        }
+
+        function resetOptions() {
+            optionsElem.childNodes.forEach(optionElem => {
+                optionElem.style.backgroundColor = '';
+            });
+        }
+
+        function showNextQuestion() {
+            resetOptions();
+            currentQuestionIndex++;
+            if (currentQuestionIndex < questions.length) {
+                loadQuestion(currentQuestionIndex);
+                nextBtn.style.display = 'none';
+            } else {
+                questionElem.textContent = 'Quiz Completed!';
+                optionsElem.innerHTML = '';
+                nextBtn.style.display = 'none';
+                showResult();
+            }
+        }
+
+        function showResult() {
+            resultElement.textContent = `Your score: ${score} out of ${questions.length}`;
+        }
+
+        function updateTimer() {
+            if (timeLeft > 0) {
+                timerElement.textContent = timeLeft + " ";
+                timeLeft--;
+            } else {
+                clearInterval(timerInterval);
+                showResult();
+            }
+        }
+
+        nextBtn.addEventListener('click', showNextQuestion);
+        exitBtn.addEventListener('click', () => window.location.reload());
+        restartBtn.addEventListener('click', () => {
+            currentQuestionIndex = 0;
+            score = 0;
+            timeLeft = 90;
+            loadQuestion(currentQuestionIndex);
+            resetOptions();
+            nextBtn.style.display = 'none';
+            clearInterval(timerInterval);
+            timerInterval = setInterval(updateTimer, 1000);
+        });
+
+        // Initial load
+        loadQuestion(currentQuestionIndex);
+        nextBtn.style.display = 'none';
+
+        // Start the timer
+        timerInterval = setInterval(updateTimer, 1000);
+    </script>
+</body>
+
+</html>

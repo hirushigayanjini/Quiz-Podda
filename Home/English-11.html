@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Podda-Gr11-Englishpaper</title>
+    <style>
+        body {
+            font-family: 'helakuru', sans-serif;
+            text-align: center;
+            padding: 0;
+            margin: 0;
+            display: block;
+        }
+
+        .quiz-container {
+            margin: 50px auto;
+            width: 400px;
+        }
+
+        .question {
+		    
+            font-family: 'helakuru', sans-serif;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            align-items: left;
+        }
+
+        .option {
+            margin: 5px;
+            padding: 10px 20px;
+            border: 1px solid #ccc;
+            cursor: pointer;
+            align-items: left;
+        }
+
+        .option:hover {
+            background-color: #f0f0f0;
+        }
+
+        .timer {
+            margin-top: 10px;
+            font-size: 18px;
+        }
+
+        .button {
+            margin: 10px;
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+        }
+
+        .button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="quiz-container">
+        <p><b>Grade 11 - Information and Communication Technology</b></p>
+        <div class="timer" id="timer"><center>Time Left: <span id="time-left">90</span> seconds</center></div>
+        <hr>
+        <div class="question"> Question</div>
+        <div class="options">
+            <div class="option">1. </div>
+            <div class="option">2. </div>
+            <div class="option">3. </div>
+            <div class="option">4. </div>
+        </div>
+        <button class="button" id="nextBtn">Next</button>
+        <button class="button" id="exitBtn">Exit</button>
+        <button class="button" id="restartBtn">Restart</button>
+    </div>
+    <div>
+        <div id="result" class="result"></div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                question: " Which of the following answer contains an incorrect statement? ", //3
+                options: ["Super computers are used in scientific and engineering related activities and also to solve very complex mathematical problems. ", " Speed, accuracy and versatility are the special features of a computer. ", " Data input through an input device first goes to the primary memory. ", "ECG machines used in hospitals can be taken as an example for analog computers."],
+                correctAnswer: 3,
+            },
+
+            {
+                question: "Which of the following answer contains only pointing devices of a computer which are used to feed data into a computer? ", //4
+                options: [" Mouse, Flatbed scanner, Light pen", "Mouse, Joystick, Touch sensitive screen", " Touch sensitive screen,Web camera,Light pen ", "Mouse, Joystick, Barcode reader"],
+                correctAnswer: 1,
+            },
+            {
+                question: " Brail printers receive data from computer devices and that information is embossed on heavy- weight paper without using ink for printing.Those letters are recognized by touching visually by blind people.This technology used in it is,  ", //5
+                options: [" Laser printing method ", " Inkjet printing method", "Dot matrix printing method ", "Plotting method "],
+                correctAnswer: 2,
+            },
+            {
+                question: "Information and Communication Technology Unit of Southern Provincial Department of Education, implements an automated online assessment program twice a week targeting students studying Information and Communication Technology in grade 10 and 11 via the blog http://spedict.blogspot.com.This e-government service is, ",
+                options: ["G2G", "G2C", "G2B", "G2E"],
+                correctAnswer: 1,
+            },
+            
+            {
+                question: "Which of the following answerc contains software that is not an operating system? ", //10
+                options: ["Ubuntu, MS Word, Mac OS", "Fedora, Chrome OS, Debian", "Solaris, Isuru Linux, Pascal ", "Windows, Mac OS, Android"],
+                correctAnswer: 2,
+            },
+            {
+                question: "Out of foollowing logic gates, whhich logic gaate's output value becommes false, wwhen only alll input values arre false?", //12
+                options: ["AND", "NOR", "NOT", " NAND"],
+                correctAnswer: 0,
+            },
+            {
+                question: "Which of the followwing answer is correct iff the formula = 5-2*3^22/3 is copiedd into a celll of an electronicc spreadsheeet? ", //16
+                options: ["1", "-1", "6", "-7"],
+                correctAnswer: 1,
+            },
+            {
+                question: "Which type of following chart is not appropriate for a graphical comparison representation of net weight of fruits of each of the suppliers mentioned in above 17th question?", //18
+                options: ["Bar", "Pie", "Line", " (X, Y) scatter"],
+                correctAnswer: 3,
+            },
+            {
+                question: "Which of the following are suitable data types to enter an email address and a telephone number in a data management system respectively?", //21
+                options: ["Text, Integer", "Text, Text ", " Integer, Text ", " Real, Integer"],
+                correctAnswer: 1,
+            },
+           {
+                question: "Basic lannguage whichh is used to create documments for WWorld Wide WWeb is,", //26
+                options: ["FORTRAN", "C", "HTML", "PAASCAL"],
+                correctAnswer: 2,
+            },
+            {
+                question: "Which off the followiing tags can be used for formatting aa text?", //28
+                options: ["<u>, <<br>, <li>, <<tr>", "<<hr>, <p>, <ii>, <ol> ", "<br>, <dl>, <em>, <u>", "<<u>, <b>, <i>>, <h1>"],
+                correctAnswer: 3,
+            },
+            {
+                question: "The correect statemennt regarding ssolution space is", //30
+                options: ["  Writinng down the steps of solvving a probleem ", " Only ssolution for aa certain prooblem ", " All opptional solutiions of a prooblem if avaiilable", "  Instance to solve aa problem "],
+                correctAnswer: 2,
+            },
+            {
+                question: "What aree the most suitable data types to inssert “kasuni@gmail.comm”, “268.2366”, “10” in pascal programmming respecttively?", //34
+                options: ["Text, Real, Integer", "Text, Char, String ", "String, Real, Integer", "String, Integeer, Real"],
+                correctAnswer: 2,
+            },
+            {
+                question: "The answwer which coontains a corrrect e-mail aaddress is", //37
+                options: ["spedu@@edudept.spp.gov.lk", "spedu@@edudept.sp", "spededdudept.sp.govv@lk", "spedu.eedudept.sp.gov.lk"],
+                correctAnswer: 0,
+            },
+            {
+                question: "Which of the following/s is/ are example/s for utility software of a computer system? A - Compiler       B - Backup software     C - Anti - virus software      D - Linux", //9
+                options: ["Only A  ", "B and C only", "A, B and D only", "All A, B, C and D"],
+                correctAnswer: 1,
+            },
+           
+            // Add more questions here
+        ];
+
+      let currentQuestionIndex = 0;
+        let score = 0;
+        let timeLeft = 90; // Initial time in seconds
+        let timerInterval;
+
+        const questionElem = document.querySelector('.question');
+        const optionsElem = document.querySelector('.options');
+        const nextBtn = document.getElementById('nextBtn');
+        const exitBtn = document.getElementById('exitBtn');
+        const restartBtn = document.getElementById('restartBtn');
+        const resultElement = document.getElementById("result");
+        const timerElement = document.getElementById("time-left");
+
+        function loadQuestion(index) {
+            const question = questions[index];
+            questionElem.textContent = `Question ${index + 1}: ${question.question}`;
+            optionsElem.innerHTML = '';
+
+            question.options.forEach((option, idx) => {
+                const optionElem = document.createElement('div');
+                optionElem.classList.add('option');
+                optionElem.textContent = `${String.fromCharCode(97 + idx)}) ${option}`;
+                optionElem.addEventListener('click', () => checkAnswer(idx));
+                optionsElem.appendChild(optionElem);
+            });
+        }
+
+        function checkAnswer(selectedIndex) {
+            const question = questions[currentQuestionIndex];
+            const correctIndex = question.correctAnswer;
+
+            if (selectedIndex === correctIndex) {
+                score++;
+            }
+
+            optionsElem.childNodes.forEach((optionElem, idx) => {
+                if (idx === correctIndex) {
+                    optionElem.style.backgroundColor = '#9dff9d';
+                } else {
+                    optionElem.style.backgroundColor = '#ff9999';
+                }
+                optionElem.removeEventListener('click', checkAnswer);
+            });
+
+            nextBtn.style.display = 'block';
+        }
+
+        function resetOptions() {
+            optionsElem.childNodes.forEach(optionElem => {
+                optionElem.style.backgroundColor = '';
+            });
+        }
+
+        function showNextQuestion() {
+            resetOptions();
+            currentQuestionIndex++;
+            if (currentQuestionIndex < questions.length) {
+                loadQuestion(currentQuestionIndex);
+                nextBtn.style.display = 'none';
+            } else {
+                questionElem.textContent = 'Quiz Completed!';
+                optionsElem.innerHTML = '';
+                nextBtn.style.display = 'none';
+                showResult();
+            }
+        }
+
+        function showResult() {
+            resultElement.textContent = `Your score: ${score} out of ${questions.length}`;
+        }
+
+        function updateTimer() {
+            if (timeLeft > 0) {
+                timerElement.textContent = timeLeft + " ";
+                timeLeft--;
+            } else {
+                clearInterval(timerInterval);
+                showResult();
+            }
+        }
+
+        nextBtn.addEventListener('click', showNextQuestion);
+        exitBtn.addEventListener('click', () => window.location.reload());
+        restartBtn.addEventListener('click', () => {
+            currentQuestionIndex = 0;
+            score = 0;
+            timeLeft = 90;
+            loadQuestion(currentQuestionIndex);
+            resetOptions();
+            nextBtn.style.display = 'none';
+            clearInterval(timerInterval);
+            timerInterval = setInterval(updateTimer, 1000);
+        });
+
+        // Initial load
+        loadQuestion(currentQuestionIndex);
+        nextBtn.style.display = 'none';
+
+        // Start the timer
+        timerInterval = setInterval(updateTimer, 1000);
+    </script>
+</body>
+
+</html>

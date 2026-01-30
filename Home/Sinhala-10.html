@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Podda-Gr10-Sinhalapaper</title>
+    <style>
+        body {
+            font-family: 'helakuru', sans-serif;
+            text-align: center;
+            padding:0;
+            margin:0;
+            display: block;
+        }
+
+        .quiz-container {
+            margin: 50px auto;
+            width: 400px;
+        }
+
+        .question {
+		     
+             font-family: 'helakuru', sans-serif;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            align-items: left;
+        }
+
+        .option {
+            margin: 5px;
+            padding: 10px 20px;
+            border: 1px solid #ccc;
+            cursor: pointer;
+            align-items: left;
+        }
+
+        .option:hover {
+            background-color: #f0f0f0;
+        }
+
+        .timer {
+		
+       margin-top: 10px;
+       font-size: 18px;
+        }
+
+        .button {
+            margin: 10px;
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+        }
+
+        .button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="quiz-container">
+        <p><b>10 ශ්‍රේණිය - තොරතුරු හා සන්නිවේදන තාක්ෂණය</b></p>
+        <div class="timer" id="timer"><center>Time Left: <span id="time-left">90</span> seconds</center></div><hr>
+        <div class="question"> ප්‍රශ්න </div>
+        <div class="options">
+            <div class="option">1. </div>
+            <div class="option">2. </div>
+            <div class="option">3. </div>
+            <div class="option">4. </div>
+        </div>
+        <button class="button" id="nextBtn">Next</button>
+        <button class="button" id="exitBtn">Exit</button>
+        <button class="button" id="restartBtn">Restart</button>
+    </div>
+    <div><div id="result" class="result"></div></div>
+
+    <script>
+        const questions = [
+            {
+                question: "පහත ඒවායින් දත්තයක් ලෙස සැලකිය හැක්කේ, ", //1
+                options: ["පසුගිය මහමැතිවරණයේ දිස්ත්‍රික් ඡන්ද ප්‍රතිඵල", "2014 අ.පො.ස. (සා.පෙළ) විභාග ප්‍රතිඵල", "RAM ධාරිතාවය", "පරිගණක ආධාරයෙන් ගොඩනැගූ ආරෝහණ ලකුණු ලැයිස්තුවක් "],
+                correctAnswer: 2,
+            },
+
+            {
+                question: " ගුණාත්මක තොරතුරක ලක්ෂණයක් නොවන පිළිතුර ඇතුලත් කාණ්ඩය වන්නේ,", //3
+                options: ["අදාළ බව,අංග සම්පූර්ණ බව,නිවැරදි බව ", " අංග සම්පූර්ණ බව, පරිගණක ගතකර තිබීම,නිවැරදි බව  ", " කාලීන බව, අදාළ බව,නිවැරදි බව ", " පිරිවැය අවම වීම, නිවැරදි බව, අංග සම්පූර්ණ බව "],
+                correctAnswer: 1,
+            },
+            {
+                question: " සෞඛ්‍ය ක්ෂේත්‍රයට අදාළ නොවන උපකරණ ඇතුළත් පිළිතුර වන්නේ", //4
+                options: ["EGG/EEG ", " ATM/CAL ", " CT/MRI", " CAT/X-RAY"],
+                correctAnswer: 1,
+            },
+            {
+                question: "‍ ගබඩා ධාරිතාවය අනුව ආරෝහණ පිලිවෙලින් අඩංගු ආචායන උපාංග ඇතුළත් පිළිතුර වන්නේ", //7
+                options: [" DvD, Zip Disk,Jazz Disk", " Floppy Disk, Zip Disk,Jazz Disk", " Hard disk, DvD, CD ", "Floppy Disk, Jazz Disk, Zip Disk "],
+                correctAnswer: 1,
+            },
+            {
+                question: "පහත සඳහන් යතුරුවලින් විශේෂ ක්‍රියාවන් සඳහා වූ යතුරු (Special Key) නොවන්නේ", //8
+                options: ["ctrl", "Caps Lock", "Shift", "Print screen"],
+                correctAnswer: 0,
+            },
+            {
+                question: "3kb ක ධාරිතාවයක් ඇති කෙටිමං තීරුපතයක ඇති ධාරිතාවය සමාන වන්නේ ", //17
+                options: [" 24 byte ", " 2048 bits ", " 6144 nibble ", " 1 mb "],
+                correctAnswer: 2,
+            },
+            {
+                question: " EBCDIC කේත ක්‍රමයේදී ඒක අනු ලක්ෂණයක් නිරූපණයට භාවිතා වන පිටුගණන වන්නේ ", //18
+                options: [" 256 ", " 8 ", " 16 ", " 4 "],
+                correctAnswer: 1,
+            },
+            {
+                question: " 1357.0 යන සංඛ්‍යාවේ MSD හා LSD  අගය පිළීවෙලින්", //25
+                options: [" LSD 1, MSD 0", "LSD 7, MSD 1 ", " MSD 1, LSD 7  ", " MSD 7, LSD 0 "],
+                correctAnswer: 2,
+            },
+            {
+                question: " UPS යනු ", //26
+                options: [" Uninterupted Power Support ", " United Power Supply ", " Uninterupted Power Supply", " United Power Support "],
+                correctAnswer: 2,
+            },
+             {
+                question: " වදන් සැකසුම් මෘදුකාංගවල පහසුකමක් නොවන්නේ", //27
+                options: ["ලියවිල්ලට පින්තූර එකතු කිරීම", "චලන රූප නිර්මාණය", "ලියවිල්ලට වගුවක් එකතු කිරීම", "ලියවිල්ල සුරක්ෂිත කිරීමට මුරපදයක් දැමීම"],
+                correctAnswer: 1,
+            },
+            {
+                question: "වදන් සැකසුම් ලියවිල්ලක බොහෝ ගණනක ඇති for යන වචනය සඳහා fore යන ලෙසින් වෙනස් වීමට වඩාත් සුදුසු ක්‍රියා මාර්ගය හෝ පහසුකම වන්නේ", //28
+                options: ["Spelling  and  Grammer", "Auto  Correct", "Find  and  Replace", "Translater"],
+                correctAnswer: 2,
+            },
+            {
+                question: "තොරතුරු පද්ධතියක ප්‍රධාන කාර්යය තුන වන්නේ", //29
+                options: ["Word   Art", "  Justify ", "Drop Cap", "Shap "],
+                correctAnswer: 0,
+            },
+            {
+                question: "විද්‍යුත් සමර්පණ මෘදුකාංගයක් නොවන්නේ", //34
+                options: ["Open  Office  org impress", "Apple  keynote", "Corel  perfect", "Microsoft  Power  Point"],
+                correctAnswer: 2,
+            },
+            {
+                question: "දත්ත සමුදාය කළමනාකරණ පද්ධති මෘදුකාංග පමණක් වන්නේ", //37
+                options: ["MS- Access", "MS-  Publisher", "Open Office Cal", "Firefox"],
+                correctAnswer: 0,
+            },
+            {
+                question: "පරිගණක ජාලකරණයේදී යොදා ගැනෙන ජාලකරණ සම්බන්ධක උපාංගයක් වන්නේ", //39
+                options: ["Modem", "Client Computer", "Switch", "Server Computer"],
+                correctAnswer: 2,
+            },
+            // Add more questions here
+        ];
+ let currentQuestionIndex = 0;
+        let score = 0;
+        let timeLeft = 90; // Initial time in seconds
+        let timerInterval;
+
+        const questionElem = document.querySelector('.question');
+        const optionsElem = document.querySelector('.options');
+        const nextBtn = document.getElementById('nextBtn');
+        const exitBtn = document.getElementById('exitBtn');
+        const restartBtn = document.getElementById('restartBtn');
+        const resultElement = document.getElementById("result");
+        const timerElement = document.getElementById("time-left");
+
+        function loadQuestion(index) {
+            const question = questions[index];
+            questionElem.textContent = `Question ${index + 1}: ${question.question}`;
+            optionsElem.innerHTML = '';
+
+            question.options.forEach((option, idx) => {
+                const optionElem = document.createElement('div');
+                optionElem.classList.add('option');
+                optionElem.textContent = `${String.fromCharCode(97 + idx)}) ${option}`;
+                optionElem.addEventListener('click', () => checkAnswer(idx));
+                optionsElem.appendChild(optionElem);
+            });
+        }
+
+        function checkAnswer(selectedIndex) {
+            const question = questions[currentQuestionIndex];
+            const correctIndex = question.correctAnswer;
+
+            if (selectedIndex === correctIndex) {
+                score++;
+            }
+
+            optionsElem.childNodes.forEach((optionElem, idx) => {
+                if (idx === correctIndex) {
+                    optionElem.style.backgroundColor = '#9dff9d';
+                } else {
+                    optionElem.style.backgroundColor = '#ff9999';
+                }
+                optionElem.removeEventListener('click', checkAnswer);
+            });
+
+            nextBtn.style.display = 'block';
+        }
+
+        function resetOptions() {
+            optionsElem.childNodes.forEach(optionElem => {
+                optionElem.style.backgroundColor = '';
+            });
+        }
+
+        function showNextQuestion() {
+            resetOptions();
+            currentQuestionIndex++;
+            if (currentQuestionIndex < questions.length) {
+                loadQuestion(currentQuestionIndex);
+                nextBtn.style.display = 'none';
+            } else {
+                questionElem.textContent = 'Quiz Completed!';
+                optionsElem.innerHTML = '';
+                nextBtn.style.display = 'none';
+                showResult();
+            }
+        }
+
+        function showResult() {
+            resultElement.textContent = `Your score: ${score} out of ${questions.length}`;
+        }
+
+        function updateTimer() {
+            if (timeLeft > 0) {
+                timerElement.textContent = timeLeft + " ";
+                timeLeft--;
+            } else {
+                clearInterval(timerInterval);
+                showResult();
+            }
+        }
+
+        nextBtn.addEventListener('click', showNextQuestion);
+        exitBtn.addEventListener('click', () => window.location.reload());
+        restartBtn.addEventListener('click', () => {
+            currentQuestionIndex = 0;
+            score = 0;
+            timeLeft = 90;
+            loadQuestion(currentQuestionIndex);
+            resetOptions();
+            nextBtn.style.display = 'none';
+            clearInterval(timerInterval);
+            timerInterval = setInterval(updateTimer, 1000);
+        });
+
+        // Initial load
+        loadQuestion(currentQuestionIndex);
+        nextBtn.style.display = 'none';
+
+        // Start the timer
+        timerInterval = setInterval(updateTimer, 1000);
+    </script>
+</body>
+
+</html>
